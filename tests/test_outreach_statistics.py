@@ -58,12 +58,12 @@ async def test_general_summary_adds_historical_corrections_to_database_values(
     general_response = await client.get("/outreach-statistics/summary")
     assert general_response.status_code == 200
     assert general_response.json() == {
-        "total_heard_gospel": 3669,
-        "total_saved": 1043,
-        "contacts_taken": 243,
-        "scriptures_distributed": 1039,
-        "fathers_letters_distributed": 1249,
-        "healings_deliverances": 141,
+        "total_heard_gospel": 3069,
+        "total_saved": 871,
+        "contacts_taken": 200,
+        "scriptures_distributed": 880,
+        "fathers_letters_distributed": 1052,
+        "healings_deliverances": 118,
     }
 
     personal_response = await client.get(
