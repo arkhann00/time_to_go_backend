@@ -20,11 +20,12 @@ from src.outreach.schema.outreach_statistics import (
 
 router = APIRouter(prefix="/outreach-statistics", tags=["Outreach statistics"])
 
-GENERAL_HEARD_GOSPEL_CORRECTION = 661
-GENERAL_SAVED_CORRECTION = 171
-GENERAL_SCRIPTURES_DISTRIBUTED_CORRECTION = 321
-GENERAL_FATHERS_LETTERS_DISTRIBUTED_CORRECTION = 315
-GENERAL_HEALINGS_DELIVERANCES_CORRECTION = 21
+GENERAL_HEARD_GOSPEL_CORRECTION = 3661
+GENERAL_SAVED_CORRECTION = 1043
+GENERAL_CONTACTS_TAKEN_CORRECTION = 242
+GENERAL_SCRIPTURES_DISTRIBUTED_CORRECTION = 1039
+GENERAL_FATHERS_LETTERS_DISTRIBUTED_CORRECTION = 1249
+GENERAL_HEALINGS_DELIVERANCES_CORRECTION = 141
 
 
 @router.get("/summary")
@@ -105,7 +106,10 @@ async def get_summary_statistics(
             + salvation_prayed_sum
             + (GENERAL_SAVED_CORRECTION if is_general else 0)
         ),
-        contacts_taken=believers_with_contact,
+        contacts_taken=(
+            believers_with_contact
+            + (GENERAL_CONTACTS_TAKEN_CORRECTION if is_general else 0)
+        ),
         scriptures_distributed=(
             scriptures_distributed_sum
             + (GENERAL_SCRIPTURES_DISTRIBUTED_CORRECTION if is_general else 0)
